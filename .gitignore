@@ -40,3 +40,23 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+# ================= BACKEND (Python) =================
+env/
+venv/
+__pycache__/
+*.pyc
+
+# ================= YOLO / AI =================
+runs/
+*.pt
+
+# ================= DATABASE =================
+*.db
+*.sqlite3
+*.csv
+
+# ================= SYSTEM =================
+.env
+
+# ================= OPTIONAL =================
+production_hourly.*
