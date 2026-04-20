@@ -1,0 +1,27 @@
+# Core
+#python==3.10.11
+
+# Deep Learning
+torch==2.1.2
+torchvision==0.16.2
+
+# YOLO (Ultralytics)
+ultralytics==8.1.0
+
+# Computer Vision
+opencv-python==4.9.0.80
+ 
+# Utilities
+numpy==1.26.4
+pandas==2.2.1
+matplotlib==3.8.3
+scipy==1.11.4
+
+# Tracking dependencies (ByteTrack uses these indirectly)
+lapx==0.5.5
+filterpy==1.4.5
+
+# Optional but recommended
+tqdm
+PyYAML
+requests

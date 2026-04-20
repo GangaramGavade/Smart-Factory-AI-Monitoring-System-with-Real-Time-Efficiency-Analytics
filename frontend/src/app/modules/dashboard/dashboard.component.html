@@ -1,0 +1,115 @@
+<div class="dashboard">
+
+    <div class="common-card p-4 border-1 border rounded-4 rounded">
+        <div class="d-md-flex justify-content-between align-items-center ">
+            <div class="Section-head-container dashboard-header">
+                <h2 class="Section-head dashboard-head">BG Shopfloor</h2>
+                <p class="Section-para dashboard-sub mb-1">
+                    Live production monitoring across all workstations
+                </p>
+            </div>
+
+            <div class="efficiency-legend">
+                <span class="label">Efficiency:</span>
+
+                <span class="legend-item">
+                    <span class="dot green"></span> 80+ %
+                </span>
+
+                <span class="legend-item">
+                    <span class="dot yellow"></span> 70–79%
+                </span>
+
+                <span class="legend-item">
+                    <span class="dot red"></span> 0–69%
+                </span>
+            </div>
+        </div>
+
+        <hr class="mt-1">
+
+        <div class="row g-3 mt-3">
+
+            <div class="col-sm-6 col-md-4">
+                <div class="common-card h-100 stat-card">
+                    <p>Efficiency</p>
+                    <h2 class="green fs-3">Live</h2>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4">
+                <div class="common-card h-100 stat-card">
+                    <p>Output Progress</p>
+                    <h2 class="fs-5">{{counts.cam9 || 0}} + {{counts.cam10 || 0}}</h2>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4">
+                <div class="common-card h-100 stat-card">
+                    <p>Active Stations</p>
+                    <h2 class="fs-5 fw-medium mb-0">{{stations.length}}</h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CAMERA GRID -->
+    <div class="common-card p-4 rounded-4 rounded mt-4">
+        <div>
+            <h2 class="Section-head">Production Line Monitoring</h2>
+        </div>
+
+        <hr class="my-2">
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let item of stations">
+
+                <div class="station-card overflow-hidden">
+
+                    <div class="footage-container position-relative">
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <div class="live">
+                                <span class="live-dot"></span> Live
+                            </div>
+
+                            <div class="percent"
+                                [ngClass]="{
+                                    'effecency-line-green': item.status === '0',
+                                    'effecency-line-yellow': item.status === '1',
+                                    'effecency-line-red': item.status === '2'
+                                }">
+                                {{item.percent}}
+                            </div>
+
+                        </div>
+
+                        <!-- ✅ LIVE VIDEO -->
+                        <img [src]="item.img + '?t=' + (counts[item.id] || 0)" class="img-fluid">
+
+                    </div>
+
+                    <div class="effecency-line"
+                        [ngClass]="{
+                            'effecency-line-green': item.status === '0',
+                            'effecency-line-yellow': item.status === '1',
+                            'effecency-line-red': item.status === '2'
+                        }">
+                    </div>
+
+                    <div class="station-info p-3">
+                        <h6>{{item.name}}</h6>
+                        <small>Count: {{counts[item.id] || 0}}</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
